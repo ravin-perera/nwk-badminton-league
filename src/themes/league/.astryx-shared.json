@@ -1,0 +1,14 @@
+{
+  "from": "./themes/league",
+  "files": {
+    "leagueTheme.ts": "f63dbe485de2c81ead83b4efe8f95b64cdc0f475032bc9b677565eb86dcdc4f1",
+    "leagueTheme.doc.mjs": "4f149c1106c56563cbc30360705ed12a474edfce4af946caf06a47a78d508296",
+    "league.css": "5bde2a7c3b3a485c99cf7a7fc57f7fd92834b8fde408169398facaebd8920a83",
+    "league.css.d.ts": "26265f53450720e9d4e48965b7b0fa70a40d027c84356533bc02b8af9d89d7f6",
+    "league.d.ts": "4acd901a7c8a1c6706d1781bbf10448a0cf5b3b5de8893314163b306342d43a2",
+    "league.js": "3e221bfd1b47c2f588396c91daff3bd242febde073325ebcc658205901419089",
+    "league.variants.d.ts": "49bab175c038635aeafb2b447a89f5def5e48ae9910fb6d8432f33022fa0a297"
+  },
+  "installed": [],
+  "madeRoot": true
+}

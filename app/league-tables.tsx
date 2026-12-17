@@ -43,14 +43,14 @@ const columns: TableColumn<StandingRow>[] = [
   num('drawn', 'D'),
   num('lost', 'L'),
   num('rubbersFor', 'F'),
-  num('rubbersAgainst', 'A'),
+  {...num('rubbersAgainst', 'A'), width: {type: 'pixel' as const, value: 60}},
 ];
 
 // On a phone there is no room for seven numbers: show played, won and rubbers for–against.
 const narrow = (key: keyof StandingRow, header: string) => ({...num(key, header), width: {type: 'pixel' as const, value: 40}});
 const phoneColumns: TableColumn<StandingRow>[] = [
-  {...columns[0], width: {type: 'pixel' as const, value: 28}},
-  {...columns[1], width: {type: 'proportional', value: 1, minWidth: 80}},
+  {...columns[0], width: {type: 'pixel' as const, value: 34}},
+  {...columns[1], width: {type: 'proportional', value: 1, minWidth: 74}},
   narrow('played', 'P'),
   {...narrow('won', 'W'), width: {type: 'pixel' as const, value: 44}},
   {

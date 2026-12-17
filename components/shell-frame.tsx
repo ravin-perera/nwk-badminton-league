@@ -10,7 +10,10 @@ import {LinkProvider, type LinkComponentType} from '@astryxdesign/core/Link';
 import {Center} from '@astryxdesign/core/Center';
 import {Section} from '@astryxdesign/core/Section';
 import {Button} from '@astryxdesign/core/Button';
-import {themes} from '../astryx-themes';
+import '@fontsource/barlow-condensed/500.css';
+import '@fontsource/barlow-condensed/600.css';
+import '@fontsource/barlow-condensed/700.css';
+import {themes, defaultThemeSlug} from '../astryx-themes';
 
 export const NAV = [
   {href: '/', label: 'Tables'},
@@ -26,7 +29,7 @@ type Props = {path: string; link: LinkComponentType | ComponentType<any>; childr
 
 export function ShellFrame({path, link, children}: Props) {
   return (
-    <Theme theme={themes.matcha}>
+    <Theme theme={themes[defaultThemeSlug]}>
       <LinkProvider component={link as LinkComponentType}>
         <AppShell
           height="auto"
