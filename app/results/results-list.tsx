@@ -17,9 +17,7 @@ type Row = {
   leagueId: string;
   label: string;
   home: string;
-  homeSlug: string;
   away: string;
-  awaySlug: string;
   homeRubbers: number;
   awayRubbers: number;
   comment: string;

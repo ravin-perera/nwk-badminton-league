@@ -10,6 +10,7 @@ import {Badge} from '@astryxdesign/core/Badge';
 import {Link} from '@astryxdesign/core/Link';
 import {TabList, Tab} from '@astryxdesign/core/TabList';
 import {Table, type TableColumn} from '@astryxdesign/core/Table';
+import {useMediaQuery} from '@astryxdesign/core/hooks';
 import type {Division, League, StandingRow} from '@/lib/league';
 
 type Props = {
@@ -23,12 +24,12 @@ const num = (key: keyof StandingRow, header: string) => ({
   key,
   header,
   align: 'end' as const,
-  width: {type: 'pixel' as const, value: 44},
+  width: {type: 'pixel' as const, value: 52},
   renderCell: (r: StandingRow) => <Text type="inherit" hasTabularNumbers>{String(r[key])}</Text>,
 });
 
 const columns: TableColumn<StandingRow>[] = [
-  {key: 'position', header: '#', width: {type: 'pixel' as const, value: 36}, renderCell: (r: StandingRow) => <Text type="inherit" color="secondary" hasTabularNumbers>{r.position}</Text>},
+  {key: 'position', header: '#', width: {type: 'pixel' as const, value: 52}, renderCell: (r: StandingRow) => <Text type="inherit" color="secondary" hasTabularNumbers>{r.position}</Text>},
   {
     key: 'team',
     header: 'Team',
@@ -45,10 +46,27 @@ const columns: TableColumn<StandingRow>[] = [
   num('rubbersAgainst', 'A'),
 ];
 
+// On a phone there is no room for seven numbers: show played, won and rubbers for–against.
+const narrow = (key: keyof StandingRow, header: string) => ({...num(key, header), width: {type: 'pixel' as const, value: 40}});
+const phoneColumns: TableColumn<StandingRow>[] = [
+  {...columns[0], width: {type: 'pixel' as const, value: 28}},
+  {...columns[1], width: {type: 'proportional', value: 1, minWidth: 80}},
+  narrow('played', 'P'),
+  {...narrow('won', 'W'), width: {type: 'pixel' as const, value: 44}},
+  {
+    key: 'diff',
+    header: 'F–A',
+    align: 'end',
+    width: {type: 'pixel' as const, value: 84},
+    renderCell: (r: StandingRow) => <Text type="inherit" hasTabularNumbers>{`${r.rubbersFor}\u2060–\u2060${r.rubbersAgainst}`}</Text>,
+  },
+];
+
 export function LeagueTables({data, season, played, total}: Props) {
   const [leagueId, setLeagueId] = useState(
     (data.find((d) => d.divisions.some((dv) => dv.rows.some((r) => r.played > 0))) ?? data[0]).league.id,
   );
+  const isPhone = useMediaQuery('(max-width: 600px)');
   const current = data.find((d) => d.league.id === leagueId)!;
   return (
     <VStack gap={6}>
@@ -74,16 +92,16 @@ export function LeagueTables({data, season, played, total}: Props) {
       </HStack>
 
       {current.divisions.map(({division, rows}) => (
-        <Card key={division.id} padding={4}>
+        <Card key={division.id} padding={isPhone ? 3 : 4}>
           <VStack gap={3}>
             <Heading level={2}>{division.name}</Heading>
-            <Table data={rows} columns={columns} idKey="teamId" density="compact" hasHover />
+            <Table data={rows} columns={isPhone ? phoneColumns : columns} idKey="teamId" density="compact" hasHover />
           </VStack>
         </Card>
       ))}
 
       <Text type="supporting" color="secondary">
-        P played · W won · D drawn · L lost · F rubbers won · A rubbers lost. Ranked by wins, then rubbers won.
+        P played · W won · D drawn · L lost · F rubbers won · A rubbers lost. Draws only happen in 4s. Ranked by wins, then rubbers won.
       </Text>
     </VStack>
   );

@@ -7,7 +7,6 @@ import {Text} from '@astryxdesign/core/Text';
 import {Card} from '@astryxdesign/core/Card';
 import {Badge} from '@astryxdesign/core/Badge';
 import {Link} from '@astryxdesign/core/Link';
-import {Table} from '@astryxdesign/core/Table';
 import {List, ListItem} from '@astryxdesign/core/List';
 import {EmptyState} from '@astryxdesign/core/EmptyState';
 import {Button} from '@astryxdesign/core/Button';
@@ -37,25 +36,6 @@ type ResultRow = {
 
 const ordinal = (n: number) => `${n}${['th', 'st', 'nd', 'rd'][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10 < 4 ? n % 10 : 0]}`;
 
-const teamColumns = [
-  {key: 'name', header: 'Team', renderCell: (t: TeamRow) => <Text type="inherit" weight="medium">{t.name}</Text>},
-  {key: 'league', header: 'League', renderCell: (t: TeamRow) => `${t.league} · ${t.division}`},
-  {
-    key: 'position',
-    header: 'Position',
-    align: 'end' as const,
-    renderCell: (t: TeamRow) => (
-      <Text type="inherit" hasTabularNumbers>{t.played ? `${ordinal(t.position)} of ${t.divisionSize}` : 'Not started'}</Text>
-    ),
-  },
-  {
-    key: 'won',
-    header: 'Won',
-    align: 'end' as const,
-    renderCell: (t: TeamRow) => <Text type="inherit" hasTabularNumbers>{t.played ? `${t.won} of ${t.played}` : '–'}</Text>,
-  },
-];
-
 const OUTCOME = {
   won: {label: 'Won', variant: 'success'},
   lost: {label: 'Lost', variant: 'neutral'},
@@ -77,7 +57,23 @@ export function ClubDetail({name, teams, results}: {name: string; teams: TeamRow
       <Card padding={4}>
         <VStack gap={3}>
           <Heading level={2}>Teams</Heading>
-          <Table data={teams} columns={teamColumns} idKey="id" density="compact" />
+          <List hasDividers>
+            {teams.map((t) => (
+              <ListItem
+                key={t.id}
+                label={<Text type="body" weight="medium">{t.name}</Text>}
+                description={<Text type="supporting" color="secondary">{`${t.league} · ${t.division}`}</Text>}
+                endContent={
+                  <VStack gap={0} hAlign="end">
+                    <Text type="body" hasTabularNumbers>{t.played ? `${ordinal(t.position)} of ${t.divisionSize}` : 'Not started'}</Text>
+                    {t.played > 0 && (
+                      <Text type="supporting" color="secondary" hasTabularNumbers>{`Won ${t.won} of ${t.played}`}</Text>
+                    )}
+                  </VStack>
+                }
+              />
+            ))}
+          </List>
         </VStack>
       </Card>
 
