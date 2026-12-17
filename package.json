@@ -1,0 +1,29 @@
+{
+  "name": "nwk-badminton-league",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "astryx": "node node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "0.7.27",
+    "@astryxdesign/theme-butter": "0.7.27",
+    "@astryxdesign/theme-matcha": "0.7.27",
+    "@astryxdesign/theme-neutral": "0.7.27",
+    "@astryxdesign/theme-stone": "0.7.27",
+    "@stylexjs/stylex": "^0.19.2",
+    "next": "^16.4.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "0.7.27",
+    "@types/node": "26.6.12",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,90 @@
+'use client';
+
+import {useState} from 'react';
+import {VStack} from '@astryxdesign/core/VStack';
+import {HStack} from '@astryxdesign/core/HStack';
+import {Heading} from '@astryxdesign/core/Heading';
+import {Text} from '@astryxdesign/core/Text';
+import {Card} from '@astryxdesign/core/Card';
+import {Badge} from '@astryxdesign/core/Badge';
+import {Link} from '@astryxdesign/core/Link';
+import {TabList, Tab} from '@astryxdesign/core/TabList';
+import {Table, type TableColumn} from '@astryxdesign/core/Table';
+import type {Division, League, StandingRow} from '@/lib/league';
+
+type Props = {
+  data: {league: League; divisions: {division: Division; rows: StandingRow[]}[]}[];
+  season: string;
+  played: number;
+  total: number;
+};
+
+const num = (key: keyof StandingRow, header: string) => ({
+  key,
+  header,
+  align: 'end' as const,
+  width: {type: 'pixel' as const, value: 44},
+  renderCell: (r: StandingRow) => <Text type="inherit" hasTabularNumbers>{String(r[key])}</Text>,
+});
+
+const columns: TableColumn<StandingRow>[] = [
+  {key: 'position', header: '#', width: {type: 'pixel' as const, value: 36}, renderCell: (r: StandingRow) => <Text type="inherit" color="secondary" hasTabularNumbers>{r.position}</Text>},
+  {
+    key: 'team',
+    header: 'Team',
+    width: {type: 'proportional', value: 1, minWidth: 150},
+    renderCell: (r: StandingRow) => (
+      <Link href={`/clubs/${r.team.clubSlug}/`} color="primary" weight="medium">{r.team.name}</Link>
+    ),
+  },
+  num('played', 'P'),
+  num('won', 'W'),
+  num('drawn', 'D'),
+  num('lost', 'L'),
+  num('rubbersFor', 'F'),
+  num('rubbersAgainst', 'A'),
+];
+
+export function LeagueTables({data, season, played, total}: Props) {
+  const [leagueId, setLeagueId] = useState(
+    (data.find((d) => d.divisions.some((dv) => dv.rows.some((r) => r.played > 0))) ?? data[0]).league.id,
+  );
+  const current = data.find((d) => d.league.id === leagueId)!;
+  return (
+    <VStack gap={6}>
+      <VStack gap={2}>
+        <Heading level={1}>League tables</Heading>
+        <Text color="secondary">
+          {season} season · {played} of {total} results in. Tables update as soon as both clubs confirm a scorecard.
+        </Text>
+      </VStack>
+
+      <TabList value={leagueId} onChange={setLeagueId} hasDivider>
+        {data.map((d) => (
+          <Tab key={d.league.id} value={d.league.id} label={d.league.name} />
+        ))}
+      </TabList>
+
+      <HStack gap={2} wrap="wrap">
+        <Badge label={`${current.league.format} · ${current.league.rubbers} rubbers`} variant="neutral" />
+        <Badge
+          label={current.league.format === '6s' ? 'First to 5 rubbers wins' : '3–3 is a draw'}
+          variant="neutral"
+        />
+      </HStack>
+
+      {current.divisions.map(({division, rows}) => (
+        <Card key={division.id} padding={4}>
+          <VStack gap={3}>
+            <Heading level={2}>{division.name}</Heading>
+            <Table data={rows} columns={columns} idKey="teamId" density="compact" hasHover />
+          </VStack>
+        </Card>
+      ))}
+
+      <Text type="supporting" color="secondary">
+        P played · W won · D drawn · L lost · F rubbers won · A rubbers lost. Ranked by wins, then rubbers won.
+      </Text>
+    </VStack>
+  );
+}

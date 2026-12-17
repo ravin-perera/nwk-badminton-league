@@ -1,0 +1,1455 @@
+{
+ "source": "http://suttonbadminton.co.uk/NWKent/ (Divisions.js + Details.php), captured 2026-12-17",
+ "season": "2026-27",
+ "leagues": [
+  {
+   "id": "1",
+   "name": "Ladies 6s",
+   "rubbers": 9,
+   "gamesTo": 21,
+   "divisions": [
+    "11"
+   ]
+  },
+  {
+   "id": "2",
+   "name": "Mens 6s",
+   "rubbers": 9,
+   "gamesTo": 21,
+   "divisions": [
+    "21",
+    "22",
+    "23"
+   ]
+  },
+  {
+   "id": "3",
+   "name": "Mixed 6s",
+   "rubbers": 9,
+   "gamesTo": 21,
+   "divisions": [
+    "31",
+    "32",
+    "33"
+   ]
+  },
+  {
+   "id": "4",
+   "name": "Composite 6s",
+   "rubbers": 9,
+   "gamesTo": 21,
+   "divisions": [
+    "41"
+   ]
+  },
+  {
+   "id": "5",
+   "name": "Mens 4s",
+   "rubbers": 6,
+   "gamesTo": 21,
+   "divisions": [
+    "51",
+    "52"
+   ]
+  },
+  {
+   "id": "6",
+   "name": "Ladies 4s",
+   "rubbers": 6,
+   "gamesTo": 21,
+   "divisions": [
+    "61",
+    "62"
+   ]
+  },
+  {
+   "id": "7",
+   "name": "Mixed 4s",
+   "rubbers": 6,
+   "gamesTo": 21,
+   "divisions": [
+    "71"
+   ]
+  }
+ ],
+ "divisions": [
+  {
+   "id": "11",
+   "league": "1",
+   "name": "Division 1",
+   "teams": [
+    "111",
+    "112",
+    "113"
+   ]
+  },
+  {
+   "id": "21",
+   "league": "2",
+   "name": "Division 1",
+   "teams": [
+    "211",
+    "212",
+    "213",
+    "214",
+    "215",
+    "216"
+   ]
+  },
+  {
+   "id": "22",
+   "league": "2",
+   "name": "Division 2",
+   "teams": [
+    "221",
+    "222",
+    "223",
+    "224",
+    "225",
+    "226"
+   ]
+  },
+  {
+   "id": "23",
+   "league": "2",
+   "name": "Division 3",
+   "teams": [
+    "231",
+    "232",
+    "233",
+    "234",
+    "235",
+    "236"
+   ]
+  },
+  {
+   "id": "31",
+   "league": "3",
+   "name": "Division 1",
+   "teams": [
+    "311",
+    "312",
+    "313",
+    "314",
+    "315"
+   ]
+  },
+  {
+   "id": "32",
+   "league": "3",
+   "name": "Division 2",
+   "teams": [
+    "321",
+    "322",
+    "323",
+    "324",
+    "325",
+    "326"
+   ]
+  },
+  {
+   "id": "33",
+   "league": "3",
+   "name": "Division 3",
+   "teams": [
+    "331",
+    "332",
+    "333",
+    "334",
+    "335",
+    "336"
+   ]
+  },
+  {
+   "id": "41",
+   "league": "4",
+   "name": "Division 1",
+   "teams": [
+    "411",
+    "412",
+    "413",
+    "414",
+    "415",
+    "416"
+   ]
+  },
+  {
+   "id": "51",
+   "league": "5",
+   "name": "Fours 1",
+   "teams": [
+    "511",
+    "512",
+    "513",
+    "514",
+    "515",
+    "516"
+   ]
+  },
+  {
+   "id": "52",
+   "league": "5",
+   "name": "Fours 2",
+   "teams": [
+    "521",
+    "522",
+    "523",
+    "524",
+    "525"
+   ]
+  },
+  {
+   "id": "61",
+   "league": "6",
+   "name": "Fours 1",
+   "teams": [
+    "611",
+    "612",
+    "613",
+    "614",
+    "615"
+   ]
+  },
+  {
+   "id": "62",
+   "league": "6",
+   "name": "Fours 2",
+   "teams": [
+    "621",
+    "622",
+    "623",
+    "624",
+    "625"
+   ]
+  },
+  {
+   "id": "71",
+   "league": "7",
+   "name": "Fours 1",
+   "teams": [
+    "711",
+    "712",
+    "714",
+    "715"
+   ]
+  }
+ ],
+ "teams": [
+  {
+   "id": "111",
+   "div": "11",
+   "club": "Crossfire",
+   "suffix": ""
+  },
+  {
+   "id": "112",
+   "div": "11",
+   "club": "Park Langley",
+   "suffix": ""
+  },
+  {
+   "id": "113",
+   "div": "11",
+   "club": "Trinity",
+   "suffix": ""
+  },
+  {
+   "id": "211",
+   "div": "21",
+   "club": "Bexley",
+   "suffix": "1"
+  },
+  {
+   "id": "212",
+   "div": "21",
+   "club": "Crossfire",
+   "suffix": "1"
+  },
+  {
+   "id": "213",
+   "div": "21",
+   "club": "Park Langley",
+   "suffix": "1"
+  },
+  {
+   "id": "214",
+   "div": "21",
+   "club": "Trinity",
+   "suffix": "1"
+  },
+  {
+   "id": "215",
+   "div": "21",
+   "club": "4U",
+   "suffix": ""
+  },
+  {
+   "id": "216",
+   "div": "21",
+   "club": "Trinity",
+   "suffix": "2"
+  },
+  {
+   "id": "221",
+   "div": "22",
+   "club": "Bexley",
+   "suffix": "2"
+  },
+  {
+   "id": "222",
+   "div": "22",
+   "club": "Crossfire",
+   "suffix": "2"
+  },
+  {
+   "id": "223",
+   "div": "22",
+   "club": "Falcons",
+   "suffix": "1"
+  },
+  {
+   "id": "224",
+   "div": "22",
+   "club": "Park Langley",
+   "suffix": "2"
+  },
+  {
+   "id": "225",
+   "div": "22",
+   "club": "Trinity",
+   "suffix": "3"
+  },
+  {
+   "id": "226",
+   "div": "22",
+   "club": "Park Langley",
+   "suffix": "3"
+  },
+  {
+   "id": "231",
+   "div": "23",
+   "club": "Crossfire",
+   "suffix": "3"
+  },
+  {
+   "id": "232",
+   "div": "23",
+   "club": "Falcons",
+   "suffix": "2"
+  },
+  {
+   "id": "233",
+   "div": "23",
+   "club": "Bexley",
+   "suffix": "3"
+  },
+  {
+   "id": "234",
+   "div": "23",
+   "club": "Orpington Juniors",
+   "suffix": ""
+  },
+  {
+   "id": "235",
+   "div": "23",
+   "club": "Park Langley",
+   "suffix": "4"
+  },
+  {
+   "id": "236",
+   "div": "23",
+   "club": "Greenwich",
+   "suffix": ""
+  },
+  {
+   "id": "311",
+   "div": "31",
+   "club": "Crossfire",
+   "suffix": "1"
+  },
+  {
+   "id": "312",
+   "div": "31",
+   "club": "Park Langley",
+   "suffix": "1"
+  },
+  {
+   "id": "313",
+   "div": "31",
+   "club": "Park Langley",
+   "suffix": "2"
+  },
+  {
+   "id": "314",
+   "div": "31",
+   "club": "Trinity",
+   "suffix": "1"
+  },
+  {
+   "id": "315",
+   "div": "31",
+   "club": "Trinity",
+   "suffix": "2"
+  },
+  {
+   "id": "321",
+   "div": "32",
+   "club": "Crossfire",
+   "suffix": "2"
+  },
+  {
+   "id": "322",
+   "div": "32",
+   "club": "Falcons",
+   "suffix": ""
+  },
+  {
+   "id": "323",
+   "div": "32",
+   "club": "Park Langley",
+   "suffix": "3"
+  },
+  {
+   "id": "324",
+   "div": "32",
+   "club": "WMD",
+   "suffix": ""
+  },
+  {
+   "id": "325",
+   "div": "32",
+   "club": "Trinity",
+   "suffix": "3"
+  },
+  {
+   "id": "326",
+   "div": "32",
+   "club": "4U",
+   "suffix": ""
+  },
+  {
+   "id": "331",
+   "div": "33",
+   "club": "Central Strood",
+   "suffix": ""
+  },
+  {
+   "id": "332",
+   "div": "33",
+   "club": "Cooperswood",
+   "suffix": ""
+  },
+  {
+   "id": "333",
+   "div": "33",
+   "club": "Crossfire",
+   "suffix": "3"
+  },
+  {
+   "id": "334",
+   "div": "33",
+   "club": "Longfield",
+   "suffix": ""
+  },
+  {
+   "id": "335",
+   "div": "33",
+   "club": "Trinity",
+   "suffix": "4"
+  },
+  {
+   "id": "336",
+   "div": "33",
+   "club": "Greenwich",
+   "suffix": ""
+  },
+  {
+   "id": "411",
+   "div": "41",
+   "club": "Bexley",
+   "suffix": ""
+  },
+  {
+   "id": "412",
+   "div": "41",
+   "club": "Falcons",
+   "suffix": "1"
+  },
+  {
+   "id": "413",
+   "div": "41",
+   "club": "Falcons",
+   "suffix": "2"
+  },
+  {
+   "id": "414",
+   "div": "41",
+   "club": "Trinity",
+   "suffix": "1"
+  },
+  {
+   "id": "415",
+   "div": "41",
+   "club": "Park Langley",
+   "suffix": ""
+  },
+  {
+   "id": "416",
+   "div": "41",
+   "club": "Trinity",
+   "suffix": "2"
+  },
+  {
+   "id": "511",
+   "div": "51",
+   "club": "Chislehurst",
+   "suffix": "1"
+  },
+  {
+   "id": "512",
+   "div": "51",
+   "club": "Crofton Arrows",
+   "suffix": "1"
+  },
+  {
+   "id": "513",
+   "div": "51",
+   "club": "4U",
+   "suffix": ""
+  },
+  {
+   "id": "514",
+   "div": "51",
+   "club": "Crossfire",
+   "suffix": "1"
+  },
+  {
+   "id": "515",
+   "div": "51",
+   "club": "Park Langley",
+   "suffix": "1"
+  },
+  {
+   "id": "516",
+   "div": "51",
+   "club": "Trinity",
+   "suffix": ""
+  },
+  {
+   "id": "521",
+   "div": "52",
+   "club": "Crossfire",
+   "suffix": "2"
+  },
+  {
+   "id": "522",
+   "div": "52",
+   "club": "Falcons",
+   "suffix": "1"
+  },
+  {
+   "id": "523",
+   "div": "52",
+   "club": "Falcons",
+   "suffix": "2"
+  },
+  {
+   "id": "524",
+   "div": "52",
+   "club": "Chislehurst",
+   "suffix": "2"
+  },
+  {
+   "id": "525",
+   "div": "52",
+   "club": "Park Langley",
+   "suffix": "2"
+  },
+  {
+   "id": "611",
+   "div": "61",
+   "club": "Crossfire",
+   "suffix": "1"
+  },
+  {
+   "id": "612",
+   "div": "61",
+   "club": "Crossfire",
+   "suffix": "2"
+  },
+  {
+   "id": "613",
+   "div": "61",
+   "club": "4U",
+   "suffix": ""
+  },
+  {
+   "id": "614",
+   "div": "61",
+   "club": "Trinity",
+   "suffix": ""
+  },
+  {
+   "id": "615",
+   "div": "61",
+   "club": "WMD",
+   "suffix": ""
+  },
+  {
+   "id": "621",
+   "div": "62",
+   "club": "Cooperswood",
+   "suffix": ""
+  },
+  {
+   "id": "622",
+   "div": "62",
+   "club": "Crofton Arrows",
+   "suffix": ""
+  },
+  {
+   "id": "623",
+   "div": "62",
+   "club": "Park Langley",
+   "suffix": ""
+  },
+  {
+   "id": "624",
+   "div": "62",
+   "club": "Greenwich",
+   "suffix": ""
+  },
+  {
+   "id": "625",
+   "div": "62",
+   "club": "Orpington Juniors",
+   "suffix": ""
+  },
+  {
+   "id": "711",
+   "div": "71",
+   "club": "Crofton Arrows",
+   "suffix": ""
+  },
+  {
+   "id": "712",
+   "div": "71",
+   "club": "Crossfire",
+   "suffix": ""
+  },
+  {
+   "id": "714",
+   "div": "71",
+   "club": "4U",
+   "suffix": ""
+  },
+  {
+   "id": "715",
+   "div": "71",
+   "club": "Trinity",
+   "suffix": ""
+  }
+ ],
+ "results": [
+  {
+   "home": "211",
+   "away": "216",
+   "date": "27 Nov 2026",
+   "homeRubbers": 8,
+   "awayRubbers": 1,
+   "comment": ""
+  },
+  {
+   "home": "212",
+   "away": "214",
+   "date": "14 Nov 2026",
+   "homeRubbers": 4,
+   "awayRubbers": 5,
+   "comment": ""
+  },
+  {
+   "home": "213",
+   "away": "214",
+   "date": "12 Oct 2026",
+   "homeRubbers": 5,
+   "awayRubbers": 4,
+   "comment": ""
+  },
+  {
+   "home": "213",
+   "away": "216",
+   "date": "12 Dec 2026",
+   "homeRubbers": 9,
+   "awayRubbers": 0,
+   "comment": ""
+  },
+  {
+   "home": "214",
+   "away": "213",
+   "date": "03 Nov 2026",
+   "homeRubbers": 2,
+   "awayRubbers": 7,
+   "comment": ""
+  },
+  {
+   "home": "214",
+   "away": "216",
+   "date": "16 Nov 2026",
+   "homeRubbers": 8,
+   "awayRubbers": 1,
+   "comment": ""
+  },
+  {
+   "home": "215",
+   "away": "211",
+   "date": "03 Nov 2026",
+   "homeRubbers": 5,
+   "awayRubbers": 4,
+   "comment": ""
+  },
+  {
+   "home": "215",
+   "away": "212",
+   "date": "13 Oct 2026",
+   "homeRubbers": 5,
+   "awayRubbers": 4,
+   "comment": ""
+  },
+  {
+   "home": "216",
+   "away": "214",
+   "date": "16 Nov 2026",
+   "homeRubbers": 0,
+   "awayRubbers": 9,
+   "comment": ""
+  },
+  {
+   "home": "222",
+   "away": "223",
+   "date": "06 Oct 2026",
+   "homeRubbers": 7,
+   "awayRubbers": 2,
+   "comment": ""
+  },
+  {
+   "home": "222",
+   "away": "224",
+   "date": "07 Nov 2026",
+   "homeRubbers": 3,
+   "awayRubbers": 6,
+   "comment": ""
+  },
+  {
+   "home": "223",
+   "away": "225",
+   "date": "09 Oct 2026",
+   "homeRubbers": 2,
+   "awayRubbers": 6,
+   "comment": ""
+  },
+  {
+   "home": "223",
+   "away": "226",
+   "date": "12 Oct 2026",
+   "homeRubbers": 0,
+   "awayRubbers": 9,
+   "comment": ""
+  },
+  {
+   "home": "224",
+   "away": "225",
+   "date": "16 Nov 2026",
+   "homeRubbers": 7,
+   "awayRubbers": 2,
+   "comment": ""
+  },
+  {
+   "home": "226",
+   "away": "223",
+   "date": "12 Nov 2026",
+   "homeRubbers": 6,
+   "awayRubbers": 3,
+   "comment": ""
+  },
+  {
+   "home": "226",
+   "away": "224",
+   "date": "16 Oct 2026",
+   "homeRubbers": 0,
+   "awayRubbers": 9,
+   "comment": ""
+  },
+  {
+   "home": "226",
+   "away": "225",
+   "date": "29 Nov 2026",
+   "homeRubbers": 7,
+   "awayRubbers": 2,
+   "comment": ""
+  },
+  {
+   "home": "231",
+   "away": "234",
+   "date": "07 Oct 2026",
+   "homeRubbers": 6,
+   "awayRubbers": 3,
+   "comment": ""
+  },
+  {
+   "home": "231",
+   "away": "235",
+   "date": "13 Nov 2026",
+   "homeRubbers": 6,
+   "awayRubbers": 3,
+   "comment": ""
+  },
+  {
+   "home": "231",
+   "away": "236",
+   "date": "11 Nov 2026",
+   "homeRubbers": 4,
+   "awayRubbers": 5,
+   "comment": ""
+  },
+  {
+   "home": "232",
+   "away": "236",
+   "date": "25 Nov 2026",
+   "homeRubbers": 1,
+   "awayRubbers": 8,
+   "comment": ""
+  },
+  {
+   "home": "233",
+   "away": "234",
+   "date": "04 Dec 2026",
+   "homeRubbers": 9,
+   "awayRubbers": 0,
+   "comment": ""
+  },
+  {
+   "home": "233",
+   "away": "235",
+   "date": "27 Nov 2026",
+   "homeRubbers": 8,
+   "awayRubbers": 1,
+   "comment": ""
+  },
+  {
+   "home": "234",
+   "away": "235",
+   "date": "05 Nov 2026",
+   "homeRubbers": 0,
+   "awayRubbers": 9,
+   "comment": ""
+  },
+  {
+   "home": "234",
+   "away": "236",
+   "date": "25 Nov 2026",
+   "homeRubbers": 2,
+   "awayRubbers": 7,
+   "comment": ""
+  },
+  {
+   "home": "235",
+   "away": "232",
+   "date": "20 Nov 2026",
+   "homeRubbers": 9,
+   "awayRubbers": 0,
+   "comment": ""
+  },
+  {
+   "home": "235",
+   "away": "233",
+   "date": "19 Oct 2026",
+   "homeRubbers": 6,
+   "awayRubbers": 3,
+   "comment": ""
+  },
+  {
+   "home": "236",
+   "away": "235",
+   "date": "14 Dec 2026",
+   "homeRubbers": 8,
+   "awayRubbers": 1,
+   "comment": ""
+  },
+  {
+   "home": "312",
+   "away": "314",
+   "date": "13 Dec 2026",
+   "homeRubbers": 7,
+   "awayRubbers": 2,
+   "comment": ""
+  },
+  {
+   "home": "313",
+   "away": "312",
+   "date": "20 Nov 2026",
+   "homeRubbers": 0,
+   "awayRubbers": 9,
+   "comment": ""
+  },
+  {
+   "home": "313",
+   "away": "314",
+   "date": "07 Dec 2026",
+   "homeRubbers": 1,
+   "awayRubbers": 8,
+   "comment": ""
+  },
+  {
+   "home": "313",
+   "away": "315",
+   "date": "22 Nov 2026",
+   "homeRubbers": 1,
+   "awayRubbers": 8,
+   "comment": ""
+  },
+  {
+   "home": "314",
+   "away": "312",
+   "date": "09 Nov 2026",
+   "homeRubbers": 5,
+   "awayRubbers": 4,
+   "comment": ""
+  },
+  {
+   "home": "314",
+   "away": "315",
+   "date": "18 Oct 2026",
+   "homeRubbers": 9,
+   "awayRubbers": 0,
+   "comment": ""
+  },
+  {
+   "home": "315",
+   "away": "312",
+   "date": "25 Oct 2026",
+   "homeRubbers": 3,
+   "awayRubbers": 6,
+   "comment": ""
+  },
+  {
+   "home": "315",
+   "away": "314",
+   "date": "18 Oct 2026",
+   "homeRubbers": 0,
+   "awayRubbers": 9,
+   "comment": ""
+  },
+  {
+   "home": "321",
+   "away": "322",
+   "date": "30 Oct 2026",
+   "homeRubbers": 9,
+   "awayRubbers": 0,
+   "comment": ""
+  },
+  {
+   "home": "321",
+   "away": "324",
+   "date": "02 Dec 2026",
+   "homeRubbers": 3,
+   "awayRubbers": 6,
+   "comment": ""
+  },
+  {
+   "home": "322",
+   "away": "325",
+   "date": "27 Oct 2026",
+   "homeRubbers": 4,
+   "awayRubbers": 5,
+   "comment": ""
+  },
+  {
+   "home": "323",
+   "away": "322",
+   "date": "11 Dec 2026",
+   "homeRubbers": 8,
+   "awayRubbers": 1,
+   "comment": ""
+  },
+  {
+   "home": "323",
+   "away": "325",
+   "date": "09 Oct 2026",
+   "homeRubbers": 0,
+   "awayRubbers": 9,
+   "comment": ""
+  },
+  {
+   "home": "323",
+   "away": "326",
+   "date": "28 Nov 2026",
+   "homeRubbers": 1,
+   "awayRubbers": 8,
+   "comment": ""
+  },
+  {
+   "home": "325",
+   "away": "326",
+   "date": "14 Dec 2026",
+   "homeRubbers": 2,
+   "awayRubbers": 7,
+   "comment": ""
+  },
+  {
+   "home": "326",
+   "away": "323",
+   "date": "22 Nov 2026",
+   "homeRubbers": 9,
+   "awayRubbers": 0,
+   "comment": ""
+  },
+  {
+   "home": "332",
+   "away": "333",
+   "date": "10 Nov 2026",
+   "homeRubbers": 0,
+   "awayRubbers": 9,
+   "comment": ""
+  },
+  {
+   "home": "332",
+   "away": "335",
+   "date": "02 Dec 2026",
+   "homeRubbers": 1,
+   "awayRubbers": 8,
+   "comment": ""
+  },
+  {
+   "home": "332",
+   "away": "336",
+   "date": "25 Nov 2026",
+   "homeRubbers": 1,
+   "awayRubbers": 8,
+   "comment": ""
+  },
+  {
+   "home": "333",
+   "away": "334",
+   "date": "27 Nov 2026",
+   "homeRubbers": 2,
+   "awayRubbers": 7,
+   "comment": ""
+  },
+  {
+   "home": "335",
+   "away": "333",
+   "date": "10 Nov 2026",
+   "homeRubbers": 2,
+   "awayRubbers": 7,
+   "comment": ""
+  },
+  {
+   "home": "335",
+   "away": "334",
+   "date": "22 Nov 2026",
+   "homeRubbers": 1,
+   "awayRubbers": 8,
+   "comment": ""
+  },
+  {
+   "home": "335",
+   "away": "336",
+   "date": "06 Dec 2026",
+   "homeRubbers": 0,
+   "awayRubbers": 9,
+   "comment": ""
+  },
+  {
+   "home": "336",
+   "away": "333",
+   "date": "10 Dec 2026",
+   "homeRubbers": 6,
+   "awayRubbers": 3,
+   "comment": ""
+  },
+  {
+   "home": "411",
+   "away": "415",
+   "date": "08 Nov 2026",
+   "homeRubbers": 9,
+   "awayRubbers": 0,
+   "comment": ""
+  },
+  {
+   "home": "412",
+   "away": "413",
+   "date": "28 Sep 2026",
+   "homeRubbers": 8,
+   "awayRubbers": 1,
+   "comment": ""
+  },
+  {
+   "home": "412",
+   "away": "414",
+   "date": "03 Nov 2026",
+   "homeRubbers": 2,
+   "awayRubbers": 7,
+   "comment": ""
+  },
+  {
+   "home": "412",
+   "away": "416",
+   "date": "24 Nov 2026",
+   "homeRubbers": 2,
+   "awayRubbers": 5,
+   "comment": ""
+  },
+  {
+   "home": "413",
+   "away": "412",
+   "date": "19 Oct 2026",
+   "homeRubbers": 1,
+   "awayRubbers": 5,
+   "comment": ""
+  },
+  {
+   "home": "414",
+   "away": "416",
+   "date": "04 Dec 2026",
+   "homeRubbers": 9,
+   "awayRubbers": 0,
+   "comment": ""
+  },
+  {
+   "home": "415",
+   "away": "416",
+   "date": "02 Nov 2026",
+   "homeRubbers": 7,
+   "awayRubbers": 2,
+   "comment": ""
+  },
+  {
+   "home": "416",
+   "away": "415",
+   "date": "09 Nov 2026",
+   "homeRubbers": 2,
+   "awayRubbers": 7,
+   "comment": ""
+  },
+  {
+   "home": "511",
+   "away": "512",
+   "date": "21 Nov 2026",
+   "homeRubbers": 2,
+   "awayRubbers": 4,
+   "comment": ""
+  },
+  {
+   "home": "511",
+   "away": "514",
+   "date": "19 Nov 2026",
+   "homeRubbers": 1,
+   "awayRubbers": 5,
+   "comment": ""
+  },
+  {
+   "home": "511",
+   "away": "516",
+   "date": "27 Oct 2026",
+   "homeRubbers": 5,
+   "awayRubbers": 1,
+   "comment": ""
+  },
+  {
+   "home": "512",
+   "away": "513",
+   "date": "14 Dec 2026",
+   "homeRubbers": 0,
+   "awayRubbers": 6,
+   "comment": ""
+  },
+  {
+   "home": "512",
+   "away": "515",
+   "date": "27 Oct 2026",
+   "homeRubbers": 1,
+   "awayRubbers": 5,
+   "comment": ""
+  },
+  {
+   "home": "513",
+   "away": "512",
+   "date": "15 Nov 2026",
+   "homeRubbers": 2,
+   "awayRubbers": 4,
+   "comment": ""
+  },
+  {
+   "home": "513",
+   "away": "515",
+   "date": "14 Dec 2026",
+   "homeRubbers": 5,
+   "awayRubbers": 1,
+   "comment": ""
+  },
+  {
+   "home": "514",
+   "away": "511",
+   "date": "19 Oct 2026",
+   "homeRubbers": 6,
+   "awayRubbers": 0,
+   "comment": ""
+  },
+  {
+   "home": "514",
+   "away": "512",
+   "date": "03 Nov 2026",
+   "homeRubbers": 6,
+   "awayRubbers": 0,
+   "comment": ""
+  },
+  {
+   "home": "514",
+   "away": "515",
+   "date": "21 Nov 2026",
+   "homeRubbers": 6,
+   "awayRubbers": 0,
+   "comment": ""
+  },
+  {
+   "home": "514",
+   "away": "516",
+   "date": "15 Dec 2026",
+   "homeRubbers": 4,
+   "awayRubbers": 2,
+   "comment": ""
+  },
+  {
+   "home": "515",
+   "away": "513",
+   "date": "04 Dec 2026",
+   "homeRubbers": 4,
+   "awayRubbers": 2,
+   "comment": ""
+  },
+  {
+   "home": "516",
+   "away": "511",
+   "date": "21 Nov 2026",
+   "homeRubbers": 6,
+   "awayRubbers": 0,
+   "comment": "Walkover"
+  },
+  {
+   "home": "516",
+   "away": "513",
+   "date": "03 Nov 2026",
+   "homeRubbers": 6,
+   "awayRubbers": 0,
+   "comment": ""
+  },
+  {
+   "home": "516",
+   "away": "515",
+   "date": "06 Oct 2026",
+   "homeRubbers": 6,
+   "awayRubbers": 0,
+   "comment": ""
+  },
+  {
+   "home": "521",
+   "away": "525",
+   "date": "10 Nov 2026",
+   "homeRubbers": 6,
+   "awayRubbers": 0,
+   "comment": ""
+  },
+  {
+   "home": "522",
+   "away": "523",
+   "date": "05 Oct 2026",
+   "homeRubbers": 1,
+   "awayRubbers": 5,
+   "comment": ""
+  },
+  {
+   "home": "522",
+   "away": "524",
+   "date": "03 Nov 2026",
+   "homeRubbers": 0,
+   "awayRubbers": 6,
+   "comment": ""
+  },
+  {
+   "home": "522",
+   "away": "525",
+   "date": "12 Dec 2026",
+   "homeRubbers": 1,
+   "awayRubbers": 5,
+   "comment": ""
+  },
+  {
+   "home": "523",
+   "away": "521",
+   "date": "26 Oct 2026",
+   "homeRubbers": 3,
+   "awayRubbers": 3,
+   "comment": ""
+  },
+  {
+   "home": "523",
+   "away": "522",
+   "date": "12 Oct 2026",
+   "homeRubbers": 5,
+   "awayRubbers": 1,
+   "comment": ""
+  },
+  {
+   "home": "523",
+   "away": "524",
+   "date": "09 Nov 2026",
+   "homeRubbers": 1,
+   "awayRubbers": 5,
+   "comment": ""
+  },
+  {
+   "home": "524",
+   "away": "521",
+   "date": "14 Nov 2026",
+   "homeRubbers": 4,
+   "awayRubbers": 2,
+   "comment": ""
+  },
+  {
+   "home": "524",
+   "away": "522",
+   "date": "03 Nov 2026",
+   "homeRubbers": 5,
+   "awayRubbers": 1,
+   "comment": ""
+  },
+  {
+   "home": "524",
+   "away": "523",
+   "date": "22 Nov 2026",
+   "homeRubbers": 6,
+   "awayRubbers": 0,
+   "comment": ""
+  },
+  {
+   "home": "611",
+   "away": "612",
+   "date": "07 Oct 2026",
+   "homeRubbers": 6,
+   "awayRubbers": 0,
+   "comment": ""
+  },
+  {
+   "home": "612",
+   "away": "613",
+   "date": "14 Dec 2026",
+   "homeRubbers": 2,
+   "awayRubbers": 4,
+   "comment": ""
+  },
+  {
+   "home": "613",
+   "away": "611",
+   "date": "19 Oct 2026",
+   "homeRubbers": 1,
+   "awayRubbers": 5,
+   "comment": ""
+  },
+  {
+   "home": "614",
+   "away": "611",
+   "date": "16 Nov 2026",
+   "homeRubbers": 5,
+   "awayRubbers": 1,
+   "comment": ""
+  },
+  {
+   "home": "614",
+   "away": "613",
+   "date": "29 Nov 2026",
+   "homeRubbers": 6,
+   "awayRubbers": 0,
+   "comment": ""
+  },
+  {
+   "home": "615",
+   "away": "614",
+   "date": "20 Oct 2026",
+   "homeRubbers": 1,
+   "awayRubbers": 5,
+   "comment": ""
+  },
+  {
+   "home": "621",
+   "away": "622",
+   "date": "09 Dec 2026",
+   "homeRubbers": 2,
+   "awayRubbers": 4,
+   "comment": ""
+  },
+  {
+   "home": "621",
+   "away": "625",
+   "date": "11 Nov 2026",
+   "homeRubbers": 6,
+   "awayRubbers": 0,
+   "comment": ""
+  },
+  {
+   "home": "622",
+   "away": "623",
+   "date": "04 Nov 2026",
+   "homeRubbers": 4,
+   "awayRubbers": 2,
+   "comment": ""
+  },
+  {
+   "home": "623",
+   "away": "621",
+   "date": "21 Oct 2026",
+   "homeRubbers": 4,
+   "awayRubbers": 2,
+   "comment": ""
+  },
+  {
+   "home": "624",
+   "away": "622",
+   "date": "04 Dec 2026",
+   "homeRubbers": 2,
+   "awayRubbers": 3,
+   "comment": ""
+  },
+  {
+   "home": "624",
+   "away": "623",
+   "date": "26 Oct 2026",
+   "homeRubbers": 0,
+   "awayRubbers": 6,
+   "comment": ""
+  },
+  {
+   "home": "625",
+   "away": "622",
+   "date": "15 Dec 2026",
+   "homeRubbers": 1,
+   "awayRubbers": 5,
+   "comment": ""
+  },
+  {
+   "home": "625",
+   "away": "623",
+   "date": "02 Dec 2026",
+   "homeRubbers": 0,
+   "awayRubbers": 6,
+   "comment": ""
+  },
+  {
+   "home": "625",
+   "away": "624",
+   "date": "26 Nov 2026",
+   "homeRubbers": 3,
+   "awayRubbers": 3,
+   "comment": ""
+  }
+ ]
+}
