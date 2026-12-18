@@ -1,21 +1,30 @@
 'use client';
 
-import {useState} from 'react';
+import {useMemo, useState} from 'react';
 import {VStack} from '@astryxdesign/core/VStack';
 import {HStack} from '@astryxdesign/core/HStack';
+import {StackItem} from '@astryxdesign/core/Stack';
 import {Heading} from '@astryxdesign/core/Heading';
 import {Text} from '@astryxdesign/core/Text';
 import {Card} from '@astryxdesign/core/Card';
 import {Badge} from '@astryxdesign/core/Badge';
+import {Button} from '@astryxdesign/core/Button';
+import {Divider} from '@astryxdesign/core/Divider';
+import {Icon} from '@astryxdesign/core/Icon';
+import {Calendar, type ISODateString} from '@astryxdesign/core/Calendar';
+import {BottomSheet} from '@astryxdesign/core/BottomSheet';
 import {Selector} from '@astryxdesign/core/Selector';
-import {List, ListItem} from '@astryxdesign/core/List';
+import {EmptyState} from '@astryxdesign/core/EmptyState';
+import {useMediaQuery} from '@astryxdesign/core/hooks';
 import {formatDate} from '@/lib/league';
 
 type Row = {
   id: string;
   date: string;
   leagueId: string;
-  label: string;
+  leagueName: string;
+  divisionName: string;
+  totalRubbers: number;
   home: string;
   away: string;
   homeRubbers: number;
@@ -23,57 +32,215 @@ type Row = {
   comment: string;
 };
 
+type BadgeColour = 'pink' | 'blue' | 'purple' | 'teal';
+
+/** One small colour per league type, so cards can be scanned at a glance. */
+const leagueColour = (name: string): BadgeColour =>
+  name.startsWith('Ladies') ? 'pink' : name.startsWith('Mens') ? 'blue' : name.startsWith('Mixed') ? 'purple' : 'teal';
+
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const dayHeading = (iso: string) => `${DAYS[new Date(`${iso}T12:00:00`).getDay()]} ${formatDate(iso)}`;
+const toIso = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+function resultLine(r: Row) {
+  if (r.homeRubbers === r.awayRubbers) return `Drawn ${r.homeRubbers}–${r.awayRubbers} on rubbers`;
+  const homeWon = r.homeRubbers > r.awayRubbers;
+  const [winner, loser, w, l] = homeWon
+    ? [r.home, r.away, r.homeRubbers, r.awayRubbers]
+    : [r.away, r.home, r.awayRubbers, r.homeRubbers];
+  return `${winner} beat ${loser} by ${w} rubbers to ${l}`;
+}
+
+function TeamLine({name, score, isWinner, side}: {name: string; score: number; isWinner: boolean; side: string}) {
+  return (
+    <HStack gap={3} hAlign="between" vAlign="center">
+      <VStack gap={0}>
+        <Text type="large" weight={isWinner ? 'bold' : 'medium'} color={isWinner ? 'primary' : 'secondary'}>
+          {name}
+        </Text>
+        <Text type="supporting">{side}</Text>
+      </VStack>
+      <Text type="display-3" hasTabularNumbers color={isWinner ? 'primary' : 'secondary'}>
+        {score}
+      </Text>
+    </HStack>
+  );
+}
+
+function MatchCard({r, isWide}: {r: Row; isWide: boolean}) {
+  const meta = !isWide ? (
+    <HStack gap={2} vAlign="center" wrap="wrap">
+      <Badge label={r.leagueName} variant={leagueColour(r.leagueName)} />
+      {r.comment ? <Badge label={r.comment} variant="warning" /> : null}
+      <Text type="supporting">{`${r.divisionName} · best of ${r.totalRubbers}`}</Text>
+    </HStack>
+  ) : (
+    <VStack gap={1}>
+      <HStack gap={2} vAlign="center" wrap="wrap">
+        <Badge label={r.leagueName} variant={leagueColour(r.leagueName)} />
+        {r.comment ? <Badge label={r.comment} variant="warning" /> : null}
+      </HStack>
+      <Text type="label">{r.divisionName}</Text>
+      <Text type="supporting">{`Best of ${r.totalRubbers} rubbers`}</Text>
+    </VStack>
+  );
+  const teams = (
+    <VStack gap={2}>
+      <TeamLine name={r.home} score={r.homeRubbers} isWinner={r.homeRubbers > r.awayRubbers} side="Home" />
+      <Divider />
+      <TeamLine name={r.away} score={r.awayRubbers} isWinner={r.awayRubbers > r.homeRubbers} side="Away" />
+      <Text type="supporting">{resultLine(r)}</Text>
+    </VStack>
+  );
+
+  return (
+    <Card padding={isWide ? 5 : 4}>
+      {isWide ? (
+        <HStack gap={5} vAlign="center">
+          <StackItem>
+            <VStack gap={0} width={190}>
+              {meta}
+            </VStack>
+          </StackItem>
+          <Divider orientation="vertical" />
+          <StackItem size="fill">{teams}</StackItem>
+        </HStack>
+      ) : (
+        <VStack gap={4}>
+          {meta}
+          {teams}
+        </VStack>
+      )}
+    </Card>
+  );
+}
+
 export function ResultsList({rows, leagues}: {rows: Row[]; leagues: {value: string; label: string}[]}) {
+  const isWide = useMediaQuery('(min-width: 900px)');
   const [league, setLeague] = useState('all');
-  const shown = league === 'all' ? rows : rows.filter((r) => r.leagueId === league);
-  const months = shown.reduce((acc, r) => {
-    const key = r.date.slice(0, 7);
-    acc.set(key, [...(acc.get(key) ?? []), r]);
-    return acc;
-  }, new Map<string, Row[]>());
-  const monthName = (key: string) => {
-    const [y, m] = key.split('-');
-    return `${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][Number(m) - 1]} ${y}`;
-  };
+  const [day, setDay] = useState<ISODateString | null>(null);
+  const [isSheetOpen, setSheetOpen] = useState(false);
+
+  const byLeague = league === 'all' ? rows : rows.filter((r) => r.leagueId === league);
+  const matchDays = useMemo(() => new Set(byLeague.map((r) => r.date)), [byLeague]);
+  const shown = day ? byLeague.filter((r) => r.date === day) : byLeague;
+
+  const days = [...shown.reduce((acc, r) => acc.set(r.date, [...(acc.get(r.date) ?? []), r]), new Map<string, Row[]>())]
+    .sort(([a], [b]) => b.localeCompare(a));
+  const latest = [...matchDays].sort().at(-1) as ISODateString | undefined;
+
+  const leagueSelector = (
+    <Selector
+      label="League"
+      value={league}
+      onChange={(v) => {
+        setLeague(v ?? 'all');
+        setDay(null);
+      }}
+      options={[{value: 'all', label: 'All leagues'}, ...leagues]}
+    />
+  );
+
+  const calendar = (
+    <VStack gap={3}>
+      <Calendar
+        value={day}
+        focusDate={day ?? latest}
+        onChange={(v: ISODateString) => {
+          setDay(v === day ? null : v);
+          setSheetOpen(false);
+        }}
+        weekStartsOn="mon"
+        hasVariableRowCount
+        dateConstraints={[(d: Date) => matchDays.has(toIso(d))]}
+      />
+      <Text type="supporting">Only days with results can be picked.</Text>
+    </VStack>
+  );
+
+  const filterSummary = day ? (
+    <HStack gap={2} vAlign="center" wrap="wrap">
+      <Text type="label">{`Showing ${formatDate(day)}`}</Text>
+      <Button label="Show all dates" variant="ghost" size="sm" onClick={() => setDay(null)} />
+    </HStack>
+  ) : null;
+
+  const list = (
+    <VStack gap={6}>
+      {days.length === 0 ? (
+        <EmptyState title="No results" description="Try another league or date." />
+      ) : (
+        days.map(([date, list]) => (
+          <VStack gap={3} key={date}>
+            <Card variant="muted" padding={3}>
+              <HStack gap={2} hAlign="between" vAlign="center">
+                <Heading level={2}>{dayHeading(date)}</Heading>
+                <Text type="supporting">{list.length === 1 ? '1 match' : `${list.length} matches`}</Text>
+              </HStack>
+            </Card>
+            {list.map((r) => (
+              <MatchCard key={r.id} r={r} isWide={isWide} />
+            ))}
+          </VStack>
+        ))
+      )}
+    </VStack>
+  );
 
   return (
     <VStack gap={6}>
-      <HStack gap={4} hAlign="between" vAlign="end" wrap="wrap">
-        <VStack gap={2}>
-          <Heading level={1}>Results</Heading>
-          <Text color="secondary">Newest first. Scores are rubbers won.</Text>
-        </VStack>
-        <Selector
-          label="League"
-          value={league}
-          onChange={(v) => setLeague(v ?? 'all')}
-          options={[{value: 'all', label: 'All leagues'}, ...leagues]}
-        />
-      </HStack>
+      <VStack gap={2}>
+        <Heading level={1}>Results</Heading>
+        <Text color="secondary">Newest first. Scores are rubbers won.</Text>
+      </VStack>
 
-      {[...months.entries()].map(([key, list]) => (
-        <Card key={key} padding={4}>
-          <VStack gap={2}>
-            <Heading level={2}>{monthName(key)}</Heading>
-            <List hasDividers>
-              {list.map((r) => (
-                <ListItem
-                  key={r.id}
-                  label={
-                    <Text type="body" hasTabularNumbers>
-                      {`${r.home} ${r.homeRubbers}–${r.awayRubbers} ${r.away}`}
-                    </Text>
-                  }
-                  description={
-                    <Text type="supporting" color="secondary">{`${formatDate(r.date)} · ${r.label}`}</Text>
-                  }
-                  endContent={r.comment ? <Badge label={r.comment} variant="warning" /> : undefined}
+      {isWide ? (
+        <HStack gap={6} vAlign="start">
+          <StackItem size="fill">
+            <VStack gap={4}>
+              {filterSummary}
+              {list}
+            </VStack>
+          </StackItem>
+          <Card padding={4}>
+            <VStack gap={4} width={300}>
+              {leagueSelector}
+              <Divider />
+              <Heading level={3}>Pick a date</Heading>
+              {calendar}
+            </VStack>
+          </Card>
+        </HStack>
+      ) : (
+        <VStack gap={4}>
+          <HStack gap={3} vAlign="end" wrap="wrap">
+            <StackItem size="fill">{leagueSelector}</StackItem>
+            <Button
+              label={day ? formatDate(day) : 'Dates'}
+              icon={<Icon icon="calendar" />}
+              onClick={() => setSheetOpen(true)}
+            />
+          </HStack>
+          {filterSummary}
+          {list}
+          <BottomSheet label="Pick a date" isOpen={isSheetOpen} onOpenChange={setSheetOpen} height="hug">
+            <VStack gap={4}>
+              <Heading level={2}>Pick a date</Heading>
+              {calendar}
+              {day ? (
+                <Button
+                  label="Show all dates"
+                  onClick={() => {
+                    setDay(null);
+                    setSheetOpen(false);
+                  }}
                 />
-              ))}
-            </List>
-          </VStack>
-        </Card>
-      ))}
+              ) : null}
+            </VStack>
+          </BottomSheet>
+        </VStack>
+      )}
     </VStack>
   );
 }
