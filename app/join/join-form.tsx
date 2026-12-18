@@ -15,7 +15,18 @@ import {NumberInput} from '@astryxdesign/core/NumberInput';
 
 type LeagueOption = {id: string; name: string; format: string};
 
-export function JoinForm({leagues}: {leagues: LeagueOption[]}) {
+// Saving is passed in, so the one-file preview can pretend while the real site saves to Firebase.
+export type SaveEntry = (entry: {
+  club: string;
+  beNumber: string;
+  venue: string;
+  contact: string;
+  email: string;
+  phone: string;
+  teams: Record<string, number>;
+}) => Promise<void>;
+
+export function JoinForm({leagues, save, isPreview}: {leagues: LeagueOption[]; save?: SaveEntry; isPreview?: boolean}) {
   const [club, setClub] = useState('');
   const [beNumber, setBeNumber] = useState('');
   const [venue, setVenue] = useState('');
@@ -25,6 +36,8 @@ export function JoinForm({leagues}: {leagues: LeagueOption[]}) {
   const [teams, setTeams] = useState<Record<string, number>>({});
   const [tried, setTried] = useState(false);
   const [sent, setSent] = useState(false);
+  const [isSaving, setSaving] = useState(false);
+  const [error, setError] = useState('');
 
   const totalTeams = Object.values(teams).reduce((a, b) => a + b, 0);
   const missing = {
@@ -44,7 +57,7 @@ export function JoinForm({leagues}: {leagues: LeagueOption[]}) {
         <Banner
           status="success"
           title={`Thanks, ${club} is on the list for 2027-28`}
-          description={`You asked to enter ${totalTeams} ${totalTeams === 1 ? 'team' : 'teams'}. The league admin will check your Badminton England number and email ${email} with your divisions before the captains' meeting. (Preview only: nothing is sent yet.)`}
+          description={`You asked to enter ${totalTeams} ${totalTeams === 1 ? 'team' : 'teams'}. The league admin will check your Badminton England number and email ${email} with your divisions before the captains' meeting.${isPreview ? ' (Preview only: nothing was sent.)' : ''}`}
         />
       </VStack>
     );
@@ -122,13 +135,27 @@ export function JoinForm({leagues}: {leagues: LeagueOption[]}) {
         </VStack>
       </Card>
 
+      {error && <Banner status="error" title="Your entry wasn't sent" description={error} />}
+
       <HStack gap={2} hAlign="end">
         <Button
           label="Send entry"
           variant="primary"
-          onClick={() => {
+          isLoading={isSaving}
+          onClick={async () => {
             setTried(true);
-            if (isValid) setSent(true);
+            if (!isValid) return;
+            setSaving(true);
+            setError('');
+            try {
+              const picked = Object.fromEntries(Object.entries(teams).filter(([, n]) => n > 0));
+              await save?.({club: club.trim(), beNumber: beNumber.trim(), venue: venue.trim(), contact: contact.trim(), email: email.trim(), phone: phone.trim(), teams: picked});
+              setSent(true);
+            } catch {
+              setError('Something went wrong. Please check your connection and try again.');
+            } finally {
+              setSaving(false);
+            }
           }}
         />
       </HStack>

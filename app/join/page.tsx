@@ -1,8 +1,8 @@
-import {JoinForm} from './join-form';
+import {JoinPage} from './join-page';
 import {joinView} from '@/lib/views';
 
 export const metadata = {title: 'Join next season · NW Kent League'};
 
-export default function JoinPage() {
-  return <JoinForm {...joinView()} />;
+export default function Page() {
+  return <JoinPage {...joinView()} />;
 }

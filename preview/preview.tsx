@@ -53,7 +53,7 @@ export default function Preview() {
   else if (path === '/clubs/') page = <ClubsList clubs={CLUBS} />;
   else if (path.startsWith('/clubs/') && CLUB[path.split('/')[2]]) page = <ClubDetail {...CLUB[path.split('/')[2]]} />;
   else if (path === '/results/') page = <ResultsList {...RESULTS} />;
-  else if (path === '/join/') page = <JoinForm {...JOIN} />;
+  else if (path === '/join/') page = <JoinForm {...JOIN} isPreview save={async () => {}} />;
   else page = <SignInView />;
 
   return (

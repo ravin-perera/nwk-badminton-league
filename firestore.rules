@@ -1,0 +1,46 @@
+rules_version = '2';
+
+// Who can read and write what in the league database.
+// Think of these as the locks on each filing cabinet drawer.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // A league admin is anyone listed in the "admins" collection.
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // Public league information: anyone can read, only admins can change.
+    match /seasons/{seasonId}/{document=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // "Join next season" entries from new clubs.
+    // Anyone can send one, but only the admin can read or change them.
+    match /clubEntries/{entryId} {
+      allow read, update, delete: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(
+            ['season', 'club', 'beNumber', 'venue', 'contact', 'email', 'phone', 'teams', 'status', 'createdAt'])
+        && request.resource.data.club is string && request.resource.data.club.size() > 0 && request.resource.data.club.size() < 100
+        && request.resource.data.beNumber is string && request.resource.data.beNumber.size() > 0 && request.resource.data.beNumber.size() < 40
+        && request.resource.data.contact is string && request.resource.data.contact.size() < 100
+        && request.resource.data.email is string && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && request.resource.data.teams is map
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time;
+    }
+
+    // The admin list itself: only admins can see or change it.
+    match /admins/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      allow write: if isAdmin();
+    }
+
+    // Everything else is closed until we add it on purpose.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
