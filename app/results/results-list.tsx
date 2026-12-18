@@ -120,7 +120,7 @@ function MatchCard({r, isWide}: {r: Row; isWide: boolean}) {
   return (
     <Card padding={isWide ? 5 : 4}>
       {isWide ? (
-        <HStack gap={5} vAlign="center">
+        <HStack gap={5} vAlign="start">
           <StackItem>
             <VStack gap={0} width={190}>
               {meta}
