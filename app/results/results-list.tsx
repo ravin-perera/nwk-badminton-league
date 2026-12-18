@@ -34,6 +34,12 @@ type Row = {
 
 type BadgeColour = 'pink' | 'blue' | 'purple' | 'teal';
 
+const TYPES = ['Mens', 'Ladies', 'Mixed', 'Composite'] as const;
+const leagueType = (name: string) => name.split(' ')[0];
+/** Division 1, 2, 3 first, then Fours 1, 2. */
+const divisionOrder = (a: string, b: string) =>
+  (a.startsWith('Fours') ? 1 : 0) - (b.startsWith('Fours') ? 1 : 0) || a.localeCompare(b);
+
 /** One small colour per league type, so cards can be scanned at a glance. */
 const leagueColour = (name: string): BadgeColour =>
   name.startsWith('Ladies') ? 'pink' : name.startsWith('Mens') ? 'blue' : name.startsWith('Mixed') ? 'purple' : 'teal';
@@ -116,13 +122,16 @@ function MatchCard({r, isWide}: {r: Row; isWide: boolean}) {
   );
 }
 
-export function ResultsList({rows, leagues}: {rows: Row[]; leagues: {value: string; label: string}[]}) {
+export function ResultsList({rows}: {rows: Row[]; leagues?: {value: string; label: string}[]}) {
   const isWide = useMediaQuery('(min-width: 900px)');
-  const [league, setLeague] = useState('all');
+  const [type, setType] = useState('all');
+  const [division, setDivision] = useState('all');
   const [day, setDay] = useState<ISODateString | null>(null);
   const [isSheetOpen, setSheetOpen] = useState(false);
 
-  const byLeague = league === 'all' ? rows : rows.filter((r) => r.leagueId === league);
+  const byType = type === 'all' ? rows : rows.filter((r) => leagueType(r.leagueName) === type);
+  const divisionOptions = [...new Set(byType.map((r) => r.divisionName))].sort(divisionOrder);
+  const byLeague = division === 'all' ? byType : byType.filter((r) => r.divisionName === division);
   const matchDays = useMemo(() => new Set(byLeague.map((r) => r.date)), [byLeague]);
   const shown = day ? byLeague.filter((r) => r.date === day) : byLeague;
 
@@ -130,16 +139,38 @@ export function ResultsList({rows, leagues}: {rows: Row[]; leagues: {value: stri
     .sort(([a], [b]) => b.localeCompare(a));
   const latest = [...matchDays].sort().at(-1) as ISODateString | undefined;
 
-  const leagueSelector = (
-    <Selector
-      label="League"
-      value={league}
-      onChange={(v) => {
-        setLeague(v ?? 'all');
-        setDay(null);
-      }}
-      options={[{value: 'all', label: 'All leagues'}, ...leagues]}
-    />
+  const filters = (
+    <HStack gap={3} vAlign="end" wrap="wrap">
+      <StackItem size="fill">
+        <Selector
+          label="Type"
+          value={type}
+          onChange={(v) => {
+            const next = v ?? 'all';
+            setType(next);
+            setDay(null);
+            if (division !== 'all' && !rows.some((r) => r.divisionName === division && (next === 'all' || leagueType(r.leagueName) === next))) {
+              setDivision('all');
+            }
+          }}
+          options={[{value: 'all', label: 'All types'}, ...TYPES.map((t) => ({value: t, label: t}))]}
+        />
+      </StackItem>
+      <StackItem size="fill">
+        <Selector
+          label="Division"
+          value={division}
+          onChange={(v) => {
+            setDivision(v ?? 'all');
+            setDay(null);
+          }}
+          options={[{value: 'all', label: 'All divisions'}, ...divisionOptions.map((d) => ({value: d, label: d}))]}
+        />
+      </StackItem>
+      {isWide ? null : (
+        <Button label={day ? formatDate(day) : 'Dates'} icon={<Icon icon="calendar" />} onClick={() => setSheetOpen(true)} />
+      )}
+    </HStack>
   );
 
   const calendar = (
@@ -169,7 +200,7 @@ export function ResultsList({rows, leagues}: {rows: Row[]; leagues: {value: stri
   const list = (
     <VStack gap={6}>
       {days.length === 0 ? (
-        <EmptyState title="No results" description="Try another league or date." />
+        <EmptyState title="No results yet" description="Try another type, division or date." />
       ) : (
         days.map(([date, list]) => (
           <VStack gap={3} key={date}>
@@ -194,6 +225,7 @@ export function ResultsList({rows, leagues}: {rows: Row[]; leagues: {value: stri
         <Heading level={1}>Results</Heading>
         <Text color="secondary">Newest first. Scores are rubbers won.</Text>
       </VStack>
+      {filters}
 
       {isWide ? (
         <HStack gap={6} vAlign="start">
@@ -205,8 +237,6 @@ export function ResultsList({rows, leagues}: {rows: Row[]; leagues: {value: stri
           </StackItem>
           <Card padding={4}>
             <VStack gap={4} width={300}>
-              {leagueSelector}
-              <Divider />
               <Heading level={3}>Pick a date</Heading>
               {calendar}
             </VStack>
@@ -214,14 +244,6 @@ export function ResultsList({rows, leagues}: {rows: Row[]; leagues: {value: stri
         </HStack>
       ) : (
         <VStack gap={4}>
-          <HStack gap={3} vAlign="end" wrap="wrap">
-            <StackItem size="fill">{leagueSelector}</StackItem>
-            <Button
-              label={day ? formatDate(day) : 'Dates'}
-              icon={<Icon icon="calendar" />}
-              onClick={() => setSheetOpen(true)}
-            />
-          </HStack>
           {filterSummary}
           {list}
           <BottomSheet label="Pick a date" isOpen={isSheetOpen} onOpenChange={setSheetOpen} height="hug">
