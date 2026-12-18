@@ -147,3 +147,24 @@ export const fixturesPerDivision = (divisionId: string) => {
 };
 
 export const totalFixtures = divisions.reduce((sum, d) => sum + fixturesPerDivision(d.id), 0);
+
+// Fixtures still to play: every team meets every other team in its division
+// home and away, minus the ones that already have a result. Dates, times and
+// venues are agreed by the captains, so they stay empty until a club adds them.
+export type Fixture = {
+  id: string;
+  homeTeamId: string;
+  awayTeamId: string;
+  date: string | null; // ISO yyyy-mm-dd once agreed
+  time: string | null; // "19:30" once agreed
+};
+
+const played = new Set(results.map((r) => `${r.homeTeamId}-${r.awayTeamId}`));
+
+export const upcomingFixtures: Fixture[] = divisions.flatMap((d) =>
+  d.teamIds.flatMap((home) =>
+    d.teamIds
+      .filter((away) => away !== home && !played.has(`${home}-${away}`))
+      .map((away) => ({id: `${home}-${away}`, homeTeamId: home, awayTeamId: away, date: null, time: null})),
+  ),
+);

@@ -15,6 +15,8 @@ import {Calendar, type ISODateString} from '@astryxdesign/core/Calendar';
 import {BottomSheet} from '@astryxdesign/core/BottomSheet';
 import {Selector} from '@astryxdesign/core/Selector';
 import {EmptyState} from '@astryxdesign/core/EmptyState';
+import {Avatar} from '@astryxdesign/core/Avatar';
+import {SegmentedControl, SegmentedControlItem} from '@astryxdesign/core/SegmentedControl';
 import {useMediaQuery} from '@astryxdesign/core/hooks';
 import {formatDate} from '@/lib/league';
 
@@ -31,6 +33,21 @@ type Row = {
   awayRubbers: number;
   comment: string;
 };
+
+type Upcoming = {
+  id: string;
+  date: string | null;
+  time: string | null;
+  leagueName: string;
+  divisionName: string;
+  home: string;
+  homeClub: string;
+  away: string;
+  awayClub: string;
+};
+
+const PAGE = 12;
+const EVEN = {flexBasis: 0};
 
 type BadgeColour = 'pink' | 'blue' | 'purple' | 'teal';
 
@@ -122,17 +139,74 @@ function MatchCard({r, isWide}: {r: Row; isWide: boolean}) {
   );
 }
 
-export function ResultsList({rows}: {rows: Row[]; leagues?: {value: string; label: string}[]}) {
+/** An upcoming fixture: league and division on top, then the two teams either side of "VS". */
+function UpcomingCard({f, isWide}: {f: Upcoming; isWide: boolean}) {
+  const side = (name: string, club: string, isAway: boolean) => (
+    <HStack gap={isWide ? 3 : 2} vAlign="center" hAlign={isAway ? 'end' : 'start'}>
+      {isAway ? null : <Avatar name={club} size={isWide ? 'lg' : 'md'} />}
+      <VStack gap={0}>
+        <Text type={isWide ? 'large' : 'body'} weight="semibold" justify={isAway ? 'end' : 'start'}>
+          {name}
+        </Text>
+        <Text type="supporting" justify={isAway ? 'end' : 'start'}>
+          {isAway ? 'Away' : 'Home'}
+        </Text>
+      </VStack>
+      {isAway ? <Avatar name={club} size={isWide ? 'lg' : 'md'} /> : null}
+    </HStack>
+  );
+  return (
+    <Card padding={4}>
+      <VStack gap={4}>
+        <HStack gap={2} hAlign="between" vAlign="center" wrap="wrap">
+          <HStack gap={2} vAlign="center">
+            <Badge label={f.leagueName} variant={leagueColour(f.leagueName)} />
+            <Text type="supporting">{f.divisionName}</Text>
+          </HStack>
+          {f.time ? <Text type="label">{f.time}</Text> : null}
+        </HStack>
+        <HStack gap={3} vAlign="center">
+          {/* Equal halves (flex-basis 0) keep "VS" in the exact centre whatever the team names. */}
+          <StackItem size="fill" style={EVEN}>
+            {side(f.home, f.homeClub, false)}
+          </StackItem>
+          <Text type="label" color="secondary">
+            VS
+          </Text>
+          <StackItem size="fill" style={EVEN}>
+            {side(f.away, f.awayClub, true)}
+          </StackItem>
+        </HStack>
+      </VStack>
+    </Card>
+  );
+}
+
+export function ResultsList({rows, upcoming}: {rows: Row[]; upcoming: Upcoming[]; leagues?: {value: string; label: string}[]}) {
   const isWide = useMediaQuery('(min-width: 900px)');
   const [type, setType] = useState('all');
   const [division, setDivision] = useState('all');
   const [day, setDay] = useState<ISODateString | null>(null);
   const [isSheetOpen, setSheetOpen] = useState(false);
+  const [mode, setMode] = useState<'results' | 'upcoming'>('results');
+  const [limit, setLimit] = useState(PAGE);
+  const isUpcoming = mode === 'upcoming';
 
-  const byType = type === 'all' ? rows : rows.filter((r) => leagueType(r.leagueName) === type);
-  const divisionOptions = [...new Set(byType.map((r) => r.divisionName))].sort(divisionOrder);
-  const byLeague = division === 'all' ? byType : byType.filter((r) => r.divisionName === division);
-  const matchDays = useMemo(() => new Set(byLeague.map((r) => r.date)), [byLeague]);
+  // The same Type and Division filters work for results and for fixtures still to play.
+  const matches = (x: {leagueName: string; divisionName: string}) =>
+    (type === 'all' || leagueType(x.leagueName) === type) && (division === 'all' || x.divisionName === division);
+  const source: {leagueName: string; divisionName: string}[] = isUpcoming ? upcoming : rows;
+  const divisionOptions = [
+    ...new Set(source.filter((x) => type === 'all' || leagueType(x.leagueName) === type).map((x) => x.divisionName)),
+  ].sort(divisionOrder);
+  const byLeague = rows.filter(matches);
+  const upcomingShown = upcoming.filter(matches).filter((f) => !day || f.date === day);
+  const matchDays = useMemo(
+    () => new Set(isUpcoming ? upcoming.filter(matches).flatMap((f) => (f.date ? [f.date] : [])) : byLeague.map((r) => r.date)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [isUpcoming, type, division, rows, upcoming],
+  );
+  const hasDates = matchDays.size > 0;
   const shown = day ? byLeague.filter((r) => r.date === day) : byLeague;
 
   const days = [...shown.reduce((acc, r) => acc.set(r.date, [...(acc.get(r.date) ?? []), r]), new Map<string, Row[]>())]
@@ -150,7 +224,8 @@ export function ResultsList({rows}: {rows: Row[]; leagues?: {value: string; labe
             const next = v ?? 'all';
             setType(next);
             setDay(null);
-            if (division !== 'all' && !rows.some((r) => r.divisionName === division && (next === 'all' || leagueType(r.leagueName) === next))) {
+            setLimit(PAGE);
+            if (division !== 'all' && !source.some((r) => r.divisionName === division && (next === 'all' || leagueType(r.leagueName) === next))) {
               setDivision('all');
             }
           }}
@@ -165,11 +240,12 @@ export function ResultsList({rows}: {rows: Row[]; leagues?: {value: string; labe
           onChange={(v) => {
             setDivision(v ?? 'all');
             setDay(null);
+            setLimit(PAGE);
           }}
           options={[{value: 'all', label: 'All divisions'}, ...divisionOptions.map((d) => ({value: d, label: d}))]}
         />
       </StackItem>
-      {isWide ? null : (
+      {isWide || !hasDates ? null : (
         <Button label={day ? formatDate(day) : 'Dates'} icon={<Icon icon="calendar" />} onClick={() => setSheetOpen(true)} />
       )}
     </HStack>
@@ -188,7 +264,7 @@ export function ResultsList({rows}: {rows: Row[]; leagues?: {value: string; labe
         hasVariableRowCount
         dateConstraints={[(d: Date) => matchDays.has(toIso(d))]}
       />
-      <Text type="supporting">Only days with results can be picked.</Text>
+      <Text type="supporting">{isUpcoming ? 'Only days with fixtures can be picked.' : 'Only days with results can be picked.'}</Text>
     </VStack>
   );
 
@@ -219,12 +295,76 @@ export function ResultsList({rows}: {rows: Row[]; leagues?: {value: string; labe
     </VStack>
   );
 
+  const upcomingGroups = [
+    ...upcomingShown
+      .slice(0, limit)
+      .reduce((acc, f) => acc.set(f.date ?? '', [...(acc.get(f.date ?? '') ?? []), f]), new Map<string, Upcoming[]>()),
+  ].sort(([a], [b]) => (a === '' ? 1 : b === '' ? -1 : a.localeCompare(b)));
+
+  const upcomingList = (
+    <VStack gap={6}>
+      {upcomingShown.length === 0 ? (
+        <EmptyState title="Nothing left to play" description="Every fixture for this choice has a result." />
+      ) : (
+        upcomingGroups.map(([date, list]) => (
+          <VStack gap={3} key={date || 'tbc'}>
+            <HStack gap={2} hAlign="between" vAlign="end">
+              <Heading level={2}>{date ? dayHeading(date) : 'Date to be agreed'}</Heading>
+              <Text type="supporting">
+                {date ? (list.length === 1 ? '1 match' : `${list.length} matches`) : `${upcomingShown.filter((f) => !f.date).length} matches`}
+              </Text>
+            </HStack>
+            <VStack gap={3}>
+              {list.map((f) => (
+                <UpcomingCard key={f.id} f={f} isWide={isWide} />
+              ))}
+            </VStack>
+          </VStack>
+        ))
+      )}
+      {upcomingShown.length > limit ? (
+        <Button label={`Show more (${upcomingShown.length - limit} left)`} onClick={() => setLimit(limit + PAGE * 2)} />
+      ) : null}
+    </VStack>
+  );
+
+  const sidePanel = hasDates ? (
+    <VStack gap={4} width={300}>
+      <Heading level={3}>Pick a date</Heading>
+      {calendar}
+    </VStack>
+  ) : (
+    <VStack gap={2} width={300}>
+      <Heading level={3}>Dates</Heading>
+      <Text type="supporting">
+        Captains agree dates at the start of the season. Once the home club adds a date, the fixture moves under that day and you can pick it here.
+      </Text>
+    </VStack>
+  );
+
   return (
     <VStack gap={6}>
-      <VStack gap={2}>
-        <Heading level={1}>Results</Heading>
-        <Text color="secondary">Newest first. Scores are rubbers won.</Text>
-      </VStack>
+      <HStack gap={4} hAlign="between" vAlign="end" wrap="wrap">
+        <VStack gap={2}>
+          <Heading level={1}>{isUpcoming ? 'Upcoming' : 'Results'}</Heading>
+          <Text color="secondary">
+            {isUpcoming ? `${upcoming.length} fixtures still to play this season.` : 'Newest first. Scores are rubbers won.'}
+          </Text>
+        </VStack>
+        <SegmentedControl
+          label="Show results or upcoming matches"
+          value={mode}
+          onChange={(v) => {
+            setMode(v as 'results' | 'upcoming');
+            setDay(null);
+            setDivision('all');
+            setLimit(PAGE);
+          }}
+        >
+          <SegmentedControlItem value="results" label="Results" />
+          <SegmentedControlItem value="upcoming" label="Upcoming" />
+        </SegmentedControl>
+      </HStack>
       {filters}
 
       {isWide ? (
@@ -232,20 +372,15 @@ export function ResultsList({rows}: {rows: Row[]; leagues?: {value: string; labe
           <StackItem size="fill">
             <VStack gap={4}>
               {filterSummary}
-              {list}
+              {isUpcoming ? upcomingList : list}
             </VStack>
           </StackItem>
-          <Card padding={4}>
-            <VStack gap={4} width={300}>
-              <Heading level={3}>Pick a date</Heading>
-              {calendar}
-            </VStack>
-          </Card>
+          <Card padding={4}>{sidePanel}</Card>
         </HStack>
       ) : (
         <VStack gap={4}>
           {filterSummary}
-          {list}
+          {isUpcoming ? upcomingList : list}
           <BottomSheet label="Pick a date" isOpen={isSheetOpen} onOpenChange={setSheetOpen} height="hug">
             <VStack gap={4}>
               <Heading level={2}>Pick a date</Heading>

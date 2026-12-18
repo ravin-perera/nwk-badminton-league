@@ -1,7 +1,7 @@
 // Shapes the league data for each page. Shared by the real site and the one-file preview.
 import {
   leagues, divisions, standings, results, totalFixtures, SEASON, clubs, getClub, getTeam, getDivision,
-  leagueOfTeam, resultsForTeam,
+  leagueOfTeam, resultsForTeam, upcomingFixtures,
 } from './league';
 
 export const tablesView = () => ({
@@ -86,6 +86,24 @@ export const resultsView = () => ({
     };
   }),
   leagues: leagues.map((l) => ({value: l.id, label: l.name})),
+  upcoming: upcomingView(),
 });
+
+export const upcomingView = () =>
+  upcomingFixtures.map((f) => {
+    const home = getTeam(f.homeTeamId);
+    const away = getTeam(f.awayTeamId);
+    return {
+      id: f.id,
+      date: f.date,
+      time: f.time,
+      leagueName: leagueOfTeam(home).name,
+      divisionName: getDivision(home.divisionId).name,
+      home: home.name,
+      homeClub: home.club,
+      away: away.name,
+      awayClub: away.club,
+    };
+  });
 
 export const joinView = () => ({leagues: leagues.map((l) => ({id: l.id, name: l.name, format: l.format}))});
