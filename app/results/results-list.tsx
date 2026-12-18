@@ -141,8 +141,9 @@ export function ResultsList({rows}: {rows: Row[]; leagues?: {value: string; labe
 
   const filters = (
     <HStack gap={3} vAlign="end" wrap="wrap">
-      <StackItem size="fill">
+      <StackItem size={isWide ? 'static' : 'fill'}>
         <Selector
+          width={isWide ? 240 : '100%'}
           label="Type"
           value={type}
           onChange={(v) => {
@@ -156,8 +157,9 @@ export function ResultsList({rows}: {rows: Row[]; leagues?: {value: string; labe
           options={[{value: 'all', label: 'All types'}, ...TYPES.map((t) => ({value: t, label: t}))]}
         />
       </StackItem>
-      <StackItem size="fill">
+      <StackItem size={isWide ? 'static' : 'fill'}>
         <Selector
+          width={isWide ? 240 : '100%'}
           label="Division"
           value={division}
           onChange={(v) => {
@@ -204,12 +206,10 @@ export function ResultsList({rows}: {rows: Row[]; leagues?: {value: string; labe
       ) : (
         days.map(([date, list]) => (
           <VStack gap={3} key={date}>
-            <Card variant="muted" padding={3}>
-              <HStack gap={2} hAlign="between" vAlign="center">
-                <Heading level={2}>{dayHeading(date)}</Heading>
-                <Text type="supporting">{list.length === 1 ? '1 match' : `${list.length} matches`}</Text>
-              </HStack>
-            </Card>
+            <HStack gap={2} hAlign="between" vAlign="end">
+              <Heading level={2}>{dayHeading(date)}</Heading>
+              <Text type="supporting">{list.length === 1 ? '1 match' : `${list.length} matches`}</Text>
+            </HStack>
             {list.map((r) => (
               <MatchCard key={r.id} r={r} isWide={isWide} />
             ))}
