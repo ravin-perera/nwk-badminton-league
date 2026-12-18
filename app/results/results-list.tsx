@@ -229,7 +229,7 @@ export function ResultsList({rows, upcoming}: {rows: Row[]; upcoming: Upcoming[]
               setDivision('all');
             }
           }}
-          options={[{value: 'all', label: 'All types'}, ...TYPES.map((t) => ({value: t, label: t}))]}
+          options={[{value: 'all', label: 'All'}, ...TYPES.map((t) => ({value: t, label: t}))]}
         />
       </StackItem>
       <StackItem size={isWide ? 'static' : 'fill'}>
@@ -242,7 +242,7 @@ export function ResultsList({rows, upcoming}: {rows: Row[]; upcoming: Upcoming[]
             setDay(null);
             setLimit(PAGE);
           }}
-          options={[{value: 'all', label: 'All divisions'}, ...divisionOptions.map((d) => ({value: d, label: d}))]}
+          options={[{value: 'all', label: 'All'}, ...divisionOptions.map((d) => ({value: d, label: d}))]}
         />
       </StackItem>
       {isWide || !hasDates ? null : (
