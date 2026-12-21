@@ -30,7 +30,7 @@ type Props = {path: string; link: LinkComponentType | ComponentType<any>; childr
 
 export function ShellFrame({path, link, children}: Props) {
   return (
-    <Theme theme={themes[defaultThemeSlug]} mode="system">
+    <Theme theme={themes[defaultThemeSlug]} mode="dark">
       <LinkProvider component={link as LinkComponentType}>
         <AppShell
           height="auto"
