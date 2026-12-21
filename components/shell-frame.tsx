@@ -10,9 +10,10 @@ import {LinkProvider, type LinkComponentType} from '@astryxdesign/core/Link';
 import {Center} from '@astryxdesign/core/Center';
 import {Section} from '@astryxdesign/core/Section';
 import {Button} from '@astryxdesign/core/Button';
-import '@fontsource/barlow-condensed/500.css';
-import '@fontsource/barlow-condensed/600.css';
-import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/outfit/400.css';
+import '@fontsource/outfit/500.css';
+import '@fontsource/outfit/600.css';
+import '@fontsource/outfit/700.css';
 import {themes, defaultThemeSlug} from '../astryx-themes';
 
 export const NAV = [
