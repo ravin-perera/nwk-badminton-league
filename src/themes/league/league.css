@@ -292,8 +292,8 @@
     --color-success-muted: light-dark(#bce0bb, #90ca903D);
     --color-error-muted: light-dark(#ffc4be, #ff98903D);
     --color-warning-muted: light-dark(#fae19e, #e2b6233D);
-    --color-border: light-dark(#1B7A47, #F2F4F1);
-    --color-border-emphasized: light-dark(#1B7A47, #FFFFFF);
+    --color-border: light-dark(#1B7A47, #3A3E3B);
+    --color-border-emphasized: light-dark(#1B7A47, #4A4F4B);
     --color-border-control: light-dark(#7E8C82, #5E6B62);
     --color-skeleton: light-dark(#A0AFA4, #3D4A41);
     --color-track: light-dark(#A0AFA4, #3D4A41);
@@ -888,8 +888,8 @@
     --color-success-muted: light-dark(#bce0bb, #90ca903D);
     --color-error-muted: light-dark(#ffc4be, #ff98903D);
     --color-warning-muted: light-dark(#fae19e, #e2b6233D);
-    --color-border: light-dark(#1B7A47, #F2F4F1);
-    --color-border-emphasized: light-dark(#1B7A47, #FFFFFF);
+    --color-border: light-dark(#1B7A47, #3A3E3B);
+    --color-border-emphasized: light-dark(#1B7A47, #4A4F4B);
     --color-border-control: light-dark(#7E8C82, #5E6B62);
     --color-skeleton: light-dark(#A0AFA4, #3D4A41);
     --color-track: light-dark(#A0AFA4, #3D4A41);

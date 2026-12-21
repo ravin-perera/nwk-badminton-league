@@ -21,10 +21,10 @@ export const leagueTheme = defineTheme({
     '--color-on-accent': ['#FFFFFF', '#0B1A11'],
     '--color-text-accent': [COURT_GREEN, FLOODLIT_GREEN],
     '--color-icon-accent': [COURT_GREEN, FLOODLIT_GREEN],
-    // Court lines: 2px, painted green on light pages and white on dark ones.
+    // Court lines: 2px. Dark mode uses a dark grey so borders frame content without shouting.
     '--border-width': '2px',
-    '--color-border': [COURT_GREEN, '#F2F4F1'],
-    '--color-border-emphasized': [COURT_GREEN, '#FFFFFF'],
+    '--color-border': [COURT_GREEN, '#3A3E3B'],
+    '--color-border-emphasized': [COURT_GREEN, '#4A4F4B'],
     // Grounds and cards.
     '--color-background-body': ['#F6F7F3', '#111312'],
     '--color-background-surface': ['#FFFFFF', '#1A1D1B'],

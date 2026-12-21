@@ -1,12 +1,12 @@
 import type {CSSProperties} from 'react';
 
-// Court lines are 2px white by default (see the league theme).
+// Court lines are 2px dark grey by default (see the league theme).
 // These wrappers tone them down where bright lines would be distracting.
 
 /** Soft court line: same thickness, faint white. For table cards, and the tab divider. */
 export const SOFT_LINES = {
-  '--color-border': 'rgba(242, 244, 241, 0.18)',
-  '--color-border-emphasized': 'rgba(242, 244, 241, 0.18)',
+  '--color-border': '#3A3E3B',
+  '--color-border-emphasized': '#3A3E3B',
 } as CSSProperties;
 
 /** Quiet line: thin and very faint. For rows inside tables. */
