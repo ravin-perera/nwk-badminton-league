@@ -1,6 +1,11 @@
 'use client';
 
-import {useState} from 'react';
+import {useState, type CSSProperties} from 'react';
+
+const QUIET_LINES = {
+  '--border-width': '1px',
+  '--color-border': 'rgba(242, 244, 241, 0.1)',
+} as CSSProperties;
 import {VStack} from '@astryxdesign/core/VStack';
 import {HStack} from '@astryxdesign/core/HStack';
 import {Heading} from '@astryxdesign/core/Heading';
@@ -95,7 +100,10 @@ export function LeagueTables({data, season, played, total}: Props) {
         <Card key={division.id} padding={isPhone ? 3 : 4}>
           <VStack gap={3}>
             <Heading level={2}>{division.name}</Heading>
-            <Table data={rows} columns={isPhone ? phoneColumns : columns} idKey="teamId" density="compact" hasHover />
+            {/* Thin, faint row lines inside tables: the thick court lines stay on the card edge only. */}
+            <div style={QUIET_LINES}>
+              <Table data={rows} columns={isPhone ? phoneColumns : columns} idKey="teamId" density="compact" hasHover />
+            </div>
           </VStack>
         </Card>
       ))}
