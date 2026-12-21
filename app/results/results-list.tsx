@@ -328,17 +328,25 @@ export function ResultsList({rows, upcoming}: {rows: Row[]; upcoming: Upcoming[]
     </VStack>
   );
 
-  const sidePanel = hasDates ? (
-    <VStack gap={4} width={300}>
-      <Heading level={3}>Pick a date</Heading>
-      {calendar}
-    </VStack>
-  ) : (
-    <VStack gap={2} width={300}>
-      <Heading level={3}>Dates</Heading>
-      <Text type="supporting">
-        Captains agree dates at the start of the season. Once the home club adds a date, the fixture moves under that day and you can pick it here.
-      </Text>
+  // Desktop side column: its title sits on the same line as the first day heading,
+  // so the card below lines up with the first match card.
+  const sidePanel = (
+    <VStack gap={3} width={320}>
+      <HStack gap={2} vAlign="end">
+        <Heading level={2}>{hasDates ? 'Pick a date' : 'Dates'}</Heading>
+      </HStack>
+      <Card padding={4}>
+        {hasDates ? (
+          <VStack gap={3}>
+            {calendar}
+            {day ? <Button label="Show all dates" variant="secondary" onClick={() => setDay(null)} /> : null}
+          </VStack>
+        ) : (
+          <Text type="supporting">
+            Captains agree dates at the start of the season. Once the home club adds a date, the fixture moves under that day and you can pick it here.
+          </Text>
+        )}
+      </Card>
     </VStack>
   );
 
@@ -370,12 +378,9 @@ export function ResultsList({rows, upcoming}: {rows: Row[]; upcoming: Upcoming[]
       {isWide ? (
         <HStack gap={6} vAlign="start">
           <StackItem size="fill">
-            <VStack gap={4}>
-              {filterSummary}
-              {isUpcoming ? upcomingList : list}
-            </VStack>
+            {isUpcoming ? upcomingList : list}
           </StackItem>
-          <Card padding={4}>{sidePanel}</Card>
+          {sidePanel}
         </HStack>
       ) : (
         <VStack gap={4}>
